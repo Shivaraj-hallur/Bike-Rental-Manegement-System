@@ -1,0 +1,27 @@
+/* styles with gradient + image themes */
+:root{--card-bg:rgba(255,255,255,0.95)}
+body,html{height:100%;margin:0;font-family:Inter,Arial;background:#111;color:#111}
+.theme-panel{position:fixed;left:12px;top:12px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.theme-panel button{padding:8px;border-radius:8px;border:none;cursor:pointer;background:rgba(255,255,255,0.85)}
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;transition:background 0.6s ease}
+.card{width:95%;max-width:1100px;background:var(--card-bg);border-radius:12px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.left{float:left;width:34%;padding-right:2%}
+.right{float:right;width:64%}
+input,select,button{padding:10px;margin:6px 0;border-radius:8px;border:1px solid #ddd;display:block}
+
+/* Gradient animated */
+.grad-sunset{background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);background-size:400% 400%;animation:gradAnim 12s ease infinite}
+.grad-teal{background: linear-gradient(-45deg,#a8edea,#fed6e3,#fda085,#f6d365);background-size:400% 400%;animation:gradAnim 10s ease infinite}
+
+/* Image themes */
+.img-city{background-image: url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center}
+.img-road{background-image: url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center}
+
+/* dark overlay for image readability */
+.img-city .card, .img-road .card{background:rgba(255,255,255,0.88)}
+
+/* animation */
+@keyframes gradAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* small responsive tweaks */
+@media(max-width:800px){ .left,.right{float:none;width:100%} }

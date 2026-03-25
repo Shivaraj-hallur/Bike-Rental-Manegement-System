@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bike Rental — Login</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <div class="theme-panel">
+    <button data-theme="grad-sunset">Sunset Gradient</button>
+    <button data-theme="grad-teal">Teal Gradient</button>
+    <button data-theme="img-city">City Night</button>
+    <button data-theme="img-road">Rider Road</button>
+  </div>
+  <div id="app" class="page grad-sunset">
+    <div class="card">
+      <h1>Bike Rental</h1>
+      <form id="loginForm">
+        <input id="email" placeholder="Email" required>
+        <input id="password" type="password" placeholder="Password" required>
+        <button>Login</button>
+      </form>
+      <div id="main" class="hidden">
+        <div class="topbar"><button id="goAdmin">Admin</button><button id="logout">Logout</button></div>
+        <div class="content">
+          <div class="left">
+            <h3>Bikes</h3><div id="bikes"></div>
+            <h3>Book</h3>
+            <select id="bikeSelect"></select><input id="hours" type="number" min="1" value="2"><select id="paymentMethod"><option value="upi">UPI</option><option value="cash">Cash</option></select>
+            <button id="bookBtn">Book & Pay</button>
+            <h4>Track</h4><input id="trackId" placeholder="booking id"><button id="startTrack">Start</button><button id="stopTrack">Stop</button>
+            <div id="trackingInfo"></div>
+          </div>
+          <div class="right">
+            <div id="map" style="height:420px"></div>
+            <h3>Bookings</h3><div id="history"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
